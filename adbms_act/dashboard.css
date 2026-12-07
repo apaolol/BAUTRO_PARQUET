@@ -1,0 +1,38 @@
+:root {
+  --report-text: #F0F1F3;
+  --report-muted: #A8ADB7;
+  --report-rule: #414650;
+  --report-accent: #8AB4F8;
+}
+.stApp, .stApp input, .stApp button { font-variant-numeric: tabular-nums; }
+.stApp :focus-visible { outline: 2px solid var(--report-accent); outline-offset: 2px; }
+.stMainBlockContainer { max-width: 1320px; padding-top: 3rem; }
+.stMainBlockContainer h1 { font-size: 2rem; font-weight: 600; line-height: 1.2; }
+.stMainBlockContainer h3 { font-size: 1.375rem; font-weight: 550; line-height: 1.3; }
+.session-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--report-rule);
+  margin: .35rem 0 .8rem;
+  padding-inline-start: 0 !important;
+}
+.session-metrics > div { padding: .8rem 1.15rem; }
+.session-metrics > div:first-child { padding-inline-start: 0; }
+.session-metrics > div + div { border-inline-start: 1px solid var(--report-rule); }
+.session-metrics dt, .change, .device-detail { font-size: .875rem; color: var(--report-muted); }
+.session-metrics dd { margin: 0; }
+.session-metrics dd:not(.change) { color: var(--report-text); font-size: 2rem; font-weight: 650; line-height: 1.2; }
+.device-row { padding: .48rem 0; }
+.device-label { display: flex; justify-content: space-between; gap: 1rem; }
+.device-track { background: var(--report-rule); margin: .38rem 0; }
+.device-track span { display: block; background: var(--report-accent); height: 6px; }
+[data-testid="stVegaLiteChart"] { min-width: 0; width: 100%; }
+@media (max-width: 640px) {
+  .stMainBlockContainer { padding-inline: 1rem; }
+  .session-metrics { grid-template-columns: 1fr; }
+  .session-metrics > div { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: .65rem 0; }
+  .session-metrics > div + div { border-inline-start: 0; border-top: 1px solid var(--report-rule); }
+  .session-metrics .change { grid-column: 1 / -1; }
+  [data-testid="stHorizontalBlock"] { flex-direction: column; gap: .75rem; }
+  [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { width: 100% !important; flex: 1 1 auto; }
+}
